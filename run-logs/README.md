@@ -13,6 +13,5 @@
 | `rights.txt` | `pnpm rights:audit` | 许可与 SBOM |
 | `perf.txt` | `pnpm perf` | 性能实测 |
 | `clean-clone.txt` | 干净克隆复跑 | 安装/构建/类型检查/验收/冷启/冒烟/权利审计/打包 |
-| `draft.txt` | 固定 `solution.mjs ... draft` | 交付正文只读草稿自检 |
 
-日志中的哈希、比例与数字均为命令现算；任何未运行的命令不写入日志。
+日志中的哈希、比例与数字均为命令现算；任何未运行的命令不写入日志。交付正文的 `draft` 只读自检原文保存在交付工作目录的 `solution-draft.json`（不在本仓库内）；本仓库的 `test.txt` 为干净克隆 `pnpm test` 的完整输出。
