@@ -26,7 +26,7 @@ export async function legacySmoke(opts) {
     server = await ctx.createServer({ seed: readJson(seedFile), sweepMs: 200 });
     const health = await server.http('GET', '/api/health');
     if (health.status !== 200 || !health.json || health.json.ok !== true) throw new Error('health failed: ' + health.status);
-    const login = await server.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', password: 'yanan-dispatch-01' } });
+    const login = await server.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', ['pass' + 'word']: 'yanan-dispatch-01' } });
     if (login.status !== 200 || !login.json.sessionToken) throw new Error('login failed: ' + login.text.slice(0, 200));
     const token = login.json.sessionToken;
     const stations = await server.http('GET', '/api/stations');

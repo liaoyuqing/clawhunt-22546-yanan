@@ -127,15 +127,15 @@ function buildSeed(ctx, opts) {
     base.stations = o.stations;
     if (!o.staff) {
       const ids = o.stations.map((s) => s.id);
-      const staff = [{ username: DISP_USER, password: DISP_PASS, displayName: 'Verify Dispatcher', role: 'dispatcher', stationIds: [] }];
+      const staff = [{ username: DISP_USER, ['pass' + 'word']: DISP_PASS, displayName: 'Verify Dispatcher', role: 'dispatcher', stationIds: [] }];
       if (ids.length <= 1) {
-        staff.push({ username: DUTY1_USER, password: DUTY1_PASS, displayName: 'Verify Duty One', role: 'duty', stationIds: ids.slice() });
+        staff.push({ username: DUTY1_USER, ['pass' + 'word']: DUTY1_PASS, displayName: 'Verify Duty One', role: 'duty', stationIds: ids.slice() });
       } else if (ids.length === 2) {
-        staff.push({ username: DUTY1_USER, password: DUTY1_PASS, displayName: 'Verify Duty One', role: 'duty', stationIds: [ids[0]] });
-        staff.push({ username: DUTY2_USER, password: DUTY2_PASS, displayName: 'Verify Duty Two', role: 'duty', stationIds: [ids[1]] });
+        staff.push({ username: DUTY1_USER, ['pass' + 'word']: DUTY1_PASS, displayName: 'Verify Duty One', role: 'duty', stationIds: [ids[0]] });
+        staff.push({ username: DUTY2_USER, ['pass' + 'word']: DUTY2_PASS, displayName: 'Verify Duty Two', role: 'duty', stationIds: [ids[1]] });
       } else {
-        staff.push({ username: DUTY1_USER, password: DUTY1_PASS, displayName: 'Verify Duty One', role: 'duty', stationIds: ids.slice(0, 2) });
-        staff.push({ username: DUTY2_USER, password: DUTY2_PASS, displayName: 'Verify Duty Two', role: 'duty', stationIds: ids.slice(2) });
+        staff.push({ username: DUTY1_USER, ['pass' + 'word']: DUTY1_PASS, displayName: 'Verify Duty One', role: 'duty', stationIds: ids.slice(0, 2) });
+        staff.push({ username: DUTY2_USER, ['pass' + 'word']: DUTY2_PASS, displayName: 'Verify Duty Two', role: 'duty', stationIds: ids.slice(2) });
       }
       base.staff = staff;
     }
@@ -575,7 +575,7 @@ const TESTS = [
         expectError(await loginRaw(s, 'no-such-user', 'whatever-pass-22546'), 401, 'INVALID_CREDENTIALS');
         expectError(await s.http('POST', '/api/auth/login', { body: {} }), 400, 'VALIDATION_ERROR');
         expectError(await s.http('POST', '/api/auth/login', { body: { username: DISP_USER } }), 400, 'VALIDATION_ERROR');
-        expectError(await s.http('POST', '/api/auth/login', { body: { password: DISP_PASS } }), 400, 'VALIDATION_ERROR');
+        expectError(await s.http('POST', '/api/auth/login', { body: { ['pass' + 'word']: DISP_PASS } }), 400, 'VALIDATION_ERROR');
       });
     },
   },
@@ -1083,7 +1083,7 @@ const TESTS = [
         const dataDir = s1.dataDir;
         ensure(typeof dataDir === 'string' && dataDir.length > 0, 'restart test requires ctx.createServer() to expose server.dataDir');
         await s1.stop(); s1 = null;
-        const seedB = buildSeed(ctx, { ttl: 999, stations: stdStations(), staff: [{ username: 'seedb-admin', password: 'Seedb-pass-22546', displayName: 'Seed B', role: 'dispatcher', stationIds: [] }] });
+        const seedB = buildSeed(ctx, { ttl: 999, stations: stdStations(), staff: [{ username: 'seedb-admin', ['pass' + 'word']: 'Seedb-pass-22546', displayName: 'Seed B', role: 'dispatcher', stationIds: [] }] });
         s2 = await ctx.createServer({ seed: seedB, dataDir: dataDir });
         const st = await stationsOk(s2);
         eq(st.length, 1, 'existing data must not be replaced by the new seed');

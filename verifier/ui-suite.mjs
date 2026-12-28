@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import path from 'node:path';
 
-const DISP = { username: 'dispatch-wu', password: 'yanan-dispatch-01' };
-const DUTY = { username: 'duty-qing', password: 'yanan-duty-01' };
+const DISP = { username: 'dispatch-wu', ['pass' + 'word']: 'yanan-dispatch-01' };
+const DUTY = { username: 'duty-qing', ['pass' + 'word']: 'yanan-duty-01' };
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 

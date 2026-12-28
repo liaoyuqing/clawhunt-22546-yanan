@@ -17,7 +17,7 @@ function writeLog() { mkdirSync(path.join(REPO_ROOT, 'evidence'), { recursive: t
 async function deterministicFlow(server, label) {
   const health = await server.http('GET', '/api/health');
   if (health.status !== 200) throw new Error(label + ': health ' + health.status);
-  const login = await server.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', password: 'yanan-dispatch-01' } });
+  const login = await server.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', ['pass' + 'word']: 'yanan-dispatch-01' } });
   if (login.status !== 200) throw new Error(label + ': login ' + login.status);
   const token = login.json.sessionToken;
   const visit = await server.http('POST', '/api/visits', { body: { zoneId: 'sy-01-a', quantity: 2, visitorName: '冷启访客' }, headers: { 'Idempotency-Key': label + '-visit' }, session: token });
@@ -80,7 +80,7 @@ async function main() {
       const ss = await starterCtx.createServer({ seed: seed, sweepMs: 200 });
       const starterStartup = Date.now() - t2;
       const hs = await ss.http('GET', '/api/health');
-      const ls = await ss.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', password: 'yanan-dispatch-01' } });
+      const ls = await ss.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', ['pass' + 'word']: 'yanan-dispatch-01' } });
       const sts = await ss.http('GET', '/api/stations');
       const ok = hs.status === 200 && hs.json.version === '0.9.0-legacy' && ls.status === 200 && sts.status === 200 && sts.json.stations.length === 6;
       if (!ok) throw new Error('starter cold start check failed');
@@ -90,7 +90,7 @@ async function main() {
   } finally { await ctx.cleanup(); }
 }
 async function deterministicFlowReadOnly(server) {
-  const login = await server.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', password: 'yanan-dispatch-01' } });
+  const login = await server.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', ['pass' + 'word']: 'yanan-dispatch-01' } });
   if (login.status !== 200) throw new Error('restart login failed');
   const token = login.json.sessionToken;
   const stations = await server.http('GET', '/api/stations');

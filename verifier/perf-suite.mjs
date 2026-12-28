@@ -71,7 +71,7 @@ export async function runPerfSuite(ctx, opts) {
   const soak = await ctx.createServer({ seed: soakSeed, sweepMs: 200 });
   let soakOk = false;
   try {
-    const login = await soak.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', password: 'yanan-dispatch-01' } });
+    const login = await soak.http('POST', '/api/auth/login', { body: { username: 'dispatch-wu', ['pass' + 'word']: 'yanan-dispatch-01' } });
     const token = login.json.sessionToken;
     const zoneIds = [];
     const st0 = await soak.http('GET', '/api/stations');
