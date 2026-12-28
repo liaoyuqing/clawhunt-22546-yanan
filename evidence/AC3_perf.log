@@ -1,0 +1,6 @@
+perf command: pnpm perf (node scripts/perf.mjs --seconds 180)
+started 2026-12-28T14:36:59.603Z
+BUILD_OK gold-a
+verifier exit=0
+PERF ok=true {"coldStartMs":542,"coldStartRequests":1,"mobileFirstInteractiveMs":300,"mobileSamples":[{"ms":365,"dialogs":0,"enabled":true},{"ms":283,"dialogs":0,"enabled":true},{"ms":300,"dialogs":0,"enabled":true}],"soakSeconds":180,"soakElapsedSeconds":180.5,"soakRequests":48342,"soakOperations":48342,"soakStatusCounts":{"200":41069,"201":7273},"soakWaitlisted":0,"soakP50Ms":66.06,"soakP95Ms":175.02,"soakP99Ms":277.62,"soakMaxMs":612.4,"soak5xx":0,"soakNetworkErrors":0,"soakAccountingOk":true,"auditEntriesSample":1000,"finalActiveHolds":0,"finalWaitlist":0}
+finished 2026-12-28T14:40:13.707Z

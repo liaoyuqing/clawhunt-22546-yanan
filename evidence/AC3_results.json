@@ -1,0 +1,374 @@
+{
+  "target": "gold-a",
+  "variant": "gold-a",
+  "startedAt": "2026-12-28T14:09:05.894Z",
+  "appDir": ".work/gold-a",
+  "api": {
+    "total": 61,
+    "passed": 61,
+    "failed": 0,
+    "results": [
+      {
+        "name": "health-contract",
+        "ok": true,
+        "detail": "ok (2667ms)"
+      },
+      {
+        "name": "auth-login-success-cookie",
+        "ok": true,
+        "detail": "ok (2794ms)"
+      },
+      {
+        "name": "auth-login-failure-validation",
+        "ok": true,
+        "detail": "ok (3287ms)"
+      },
+      {
+        "name": "auth-me-logout-session",
+        "ok": true,
+        "detail": "ok (2477ms)"
+      },
+      {
+        "name": "auth-cookie-logout-clears",
+        "ok": true,
+        "detail": "ok (1365ms)"
+      },
+      {
+        "name": "stations-shape-and-order",
+        "ok": true,
+        "detail": "ok (1297ms)"
+      },
+      {
+        "name": "stations-filter-district-status-accessible",
+        "ok": true,
+        "detail": "ok (2897ms)"
+      },
+      {
+        "name": "walkin-create-deducts-audit",
+        "ok": true,
+        "detail": "ok (1144ms)"
+      },
+      {
+        "name": "walkin-cancel-restores-audit",
+        "ok": true,
+        "detail": "ok (4545ms)"
+      },
+      {
+        "name": "walkin-validation-errors",
+        "ok": true,
+        "detail": "ok (1353ms)"
+      },
+      {
+        "name": "auth-unauth-protected-401",
+        "ok": true,
+        "detail": "ok (1332ms)"
+      },
+      {
+        "name": "scope-duty-cross-station-403",
+        "ok": true,
+        "detail": "ok (943ms)"
+      },
+      {
+        "name": "visit-cancel-errors",
+        "ok": true,
+        "detail": "ok (1911ms)"
+      },
+      {
+        "name": "idem-missing-key-required",
+        "ok": true,
+        "detail": "ok (1178ms)"
+      },
+      {
+        "name": "idem-hold-replay-same-payload",
+        "ok": true,
+        "detail": "ok (1413ms)"
+      },
+      {
+        "name": "idem-conflict-different-body",
+        "ok": true,
+        "detail": "ok (1122ms)"
+      },
+      {
+        "name": "idem-conflict-cross-action",
+        "ok": true,
+        "detail": "ok (798ms)"
+      },
+      {
+        "name": "idem-concurrent-same-key",
+        "ok": true,
+        "detail": "ok (704ms)"
+      },
+      {
+        "name": "idem-persist-across-restart",
+        "ok": true,
+        "detail": "ok (1114ms)"
+      },
+      {
+        "name": "idem-failed-response-replay",
+        "ok": true,
+        "detail": "ok (776ms)"
+      },
+      {
+        "name": "idem-cancel-visit-replay",
+        "ok": true,
+        "detail": "ok (727ms)"
+      },
+      {
+        "name": "hold-create-basic-shape",
+        "ok": true,
+        "detail": "ok (723ms)"
+      },
+      {
+        "name": "hold-validation-errors",
+        "ok": true,
+        "detail": "ok (652ms)"
+      },
+      {
+        "name": "hold-closed-zone-and-quantity-too-large",
+        "ok": true,
+        "detail": "ok (537ms)"
+      },
+      {
+        "name": "hold-zone-not-found",
+        "ok": true,
+        "detail": "ok (609ms)"
+      },
+      {
+        "name": "hold-waitlist-join-position-seq",
+        "ok": true,
+        "detail": "ok (581ms)"
+      },
+      {
+        "name": "waitlist-query-token-scope",
+        "ok": true,
+        "detail": "ok (719ms)"
+      },
+      {
+        "name": "hold-query-token-scope",
+        "ok": true,
+        "detail": "ok (730ms)"
+      },
+      {
+        "name": "hold-cancel-releases-restores",
+        "ok": true,
+        "detail": "ok (600ms)"
+      },
+      {
+        "name": "hold-cancel-errors",
+        "ok": true,
+        "detail": "ok (1916ms)"
+      },
+      {
+        "name": "board-shapes-and-ordering",
+        "ok": true,
+        "detail": "ok (906ms)"
+      },
+      {
+        "name": "board-scope-duty-and-dispatcher",
+        "ok": true,
+        "detail": "ok (1512ms)"
+      },
+      {
+        "name": "audit-scope-duty-and-dispatcher",
+        "ok": true,
+        "detail": "ok (1135ms)"
+      },
+      {
+        "name": "concurrent-100-holds-exact-capacity",
+        "ok": true,
+        "detail": "ok (1353ms)"
+      },
+      {
+        "name": "concurrent-last-three-exact",
+        "ok": true,
+        "detail": "ok (1054ms)"
+      },
+      {
+        "name": "concurrent-waitlist-order-and-positions",
+        "ok": true,
+        "detail": "ok (849ms)"
+      },
+      {
+        "name": "concurrent-audit-counts-exact",
+        "ok": true,
+        "detail": "ok (716ms)"
+      },
+      {
+        "name": "concurrent-mixed-holds-and-walkins",
+        "ok": true,
+        "detail": "ok (639ms)"
+      },
+      {
+        "name": "expiry-auto-release-status-audit",
+        "ok": true,
+        "detail": "ok (3179ms)"
+      },
+      {
+        "name": "expiry-released-by-read-without-sweep",
+        "ok": true,
+        "detail": "ok (2979ms)"
+      },
+      {
+        "name": "promotion-on-expiry-shape-notification",
+        "ok": true,
+        "detail": "ok (2680ms)"
+      },
+      {
+        "name": "promotion-head-blocked-not-skipped",
+        "ok": true,
+        "detail": "ok (1080ms)"
+      },
+      {
+        "name": "promotion-continuous-until-head-blocked",
+        "ok": true,
+        "detail": "ok (642ms)"
+      },
+      {
+        "name": "promotion-after-cancel-promoted-hold",
+        "ok": true,
+        "detail": "ok (761ms)"
+      },
+      {
+        "name": "promotion-after-walkin-cancel",
+        "ok": true,
+        "detail": "ok (845ms)"
+      },
+      {
+        "name": "expiry-promoted-hold-expires-promotes-next",
+        "ok": true,
+        "detail": "ok (3033ms)"
+      },
+      {
+        "name": "checkin-active-hold-creates-visit",
+        "ok": true,
+        "detail": "ok (856ms)"
+      },
+      {
+        "name": "checkin-idem-retry-same-key",
+        "ok": true,
+        "detail": "ok (781ms)"
+      },
+      {
+        "name": "checkin-already-checked-in-conflict",
+        "ok": true,
+        "detail": "ok (651ms)"
+      },
+      {
+        "name": "checkin-cancelled-conflict-and-retry",
+        "ok": true,
+        "detail": "ok (615ms)"
+      },
+      {
+        "name": "checkin-expired-conflict-and-retry",
+        "ok": true,
+        "detail": "ok (3010ms)"
+      },
+      {
+        "name": "checkin-promoted-hold-fulfills-waitlist",
+        "ok": true,
+        "detail": "ok (865ms)"
+      },
+      {
+        "name": "checkin-scope-duty-cross-station",
+        "ok": true,
+        "detail": "ok (999ms)"
+      },
+      {
+        "name": "notifications-and-conflicts-scope",
+        "ok": true,
+        "detail": "ok (809ms)"
+      },
+      {
+        "name": "chaos-duplicate-reorder-promotion-notifications-once",
+        "ok": true,
+        "detail": "ok (3662ms)"
+      },
+      {
+        "name": "chaos-accounting-matches-board-and-stations",
+        "ok": true,
+        "detail": "ok (5543ms)"
+      },
+      {
+        "name": "audit-hash-chain-recompute",
+        "ok": true,
+        "detail": "ok (1213ms)"
+      },
+      {
+        "name": "audit-pagination-and-method-not-allowed",
+        "ok": true,
+        "detail": "ok (936ms)"
+      },
+      {
+        "name": "audit-payload-fields-all-events",
+        "ok": true,
+        "detail": "ok (4668ms)"
+      },
+      {
+        "name": "fair-seed-random-stations-honored",
+        "ok": true,
+        "detail": "ok (843ms)"
+      },
+      {
+        "name": "fair-random-ops-bounds-and-waitlist",
+        "ok": true,
+        "detail": "ok (1893ms)"
+      }
+    ]
+  },
+  "ui": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "failures": [],
+    "results": [
+      {
+        "name": "ui-mobile-visitor-online-a11y-and-cancel",
+        "ok": true,
+        "detail": "ok (7495ms)"
+      },
+      {
+        "name": "ui-mobile-draft-restore",
+        "ok": true,
+        "detail": "ok (1738ms)"
+      },
+      {
+        "name": "ui-mobile-waitlist-position",
+        "ok": true,
+        "detail": "ok (1277ms)"
+      },
+      {
+        "name": "ui-mobile-pwa-offline-snapshot",
+        "ok": true,
+        "detail": "ok (1520ms)"
+      },
+      {
+        "name": "ui-mobile-offline-outbox-single-effect",
+        "ok": true,
+        "detail": "ok (3092ms)"
+      },
+      {
+        "name": "ui-tablet-duty-checkin-touch",
+        "ok": true,
+        "detail": "ok (1650ms)"
+      },
+      {
+        "name": "ui-tablet-offline-conflict-manual-review",
+        "ok": true,
+        "detail": "ok (1288ms)"
+      },
+      {
+        "name": "ui-tablet-search-draft-restore",
+        "ok": true,
+        "detail": "ok (1083ms)"
+      },
+      {
+        "name": "ui-desktop-ledger-filters-walkin-cancel-audit-focus",
+        "ok": true,
+        "detail": "ok (1981ms)"
+      }
+    ]
+  },
+  "perf": null,
+  "ok": true,
+  "finishedAt": "2026-12-28T14:11:07.253Z"
+}

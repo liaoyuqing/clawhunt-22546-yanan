@@ -1,0 +1,17 @@
+run-logs/rights.txt — real output collected via pnpm scripts
+COMMAND: <path>
+EXIT: 0
+DURATION_MS: 467
+--- stdout ---
+rights:audit command: pnpm rights:audit (node scripts/rights-audit.mjs)
+started 2026-12-28T14:41:31.333Z
+REGISTER rows=16 columns=12
+REGISTER permissions ok rows=16/16
+SBOM components=69
+THIRD_PARTY_LICENSE_COPIES files=65
+WEB_ASSET_SCAN files=19 externalHits=0
+SEED stations=6 zones=18 capacity=240 staff=4
+PROBLEMS none
+RIGHTS_CLEAR
+
+--- stderr ---

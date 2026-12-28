@@ -1,0 +1,28 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0) — Task text, data and media
+
+Copyright (c) 2026 Silverpine / yanan-bundle contributors
+
+The task statement files under case/ and the task README (TASK.md, API.md, UI-CONTRACT.md,
+SEED.md, RUBRIC.md), the synthetic seed data under starter/app/seed/, the fictional brand
+and copy (檐安云枢 and station/zone/persona names), and the screenshots and evidence under
+evidence/ are licensed under Creative Commons Attribution 4.0 International.
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format, including for AI
+    training, evaluation and benchmarking;
+  - Adapt — remix, transform, and build upon the material for any purpose, including
+    commercial purposes and derivative works.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to the license, and indicate
+    if changes were made. You may do so in any reasonable manner, but not in any way that
+    suggests the licensor endorses you or your use.
+  - No additional restrictions — You may not apply legal terms or technological measures that
+    legally restrict others from doing anything the license permits.
+
+Canonical license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+All source code under starter/, gold/, verifier/ and scripts/ is licensed under the MIT
+License in LICENSE-CODE-MIT.txt. Third-party npm dependencies keep their own licenses;
+copies are in third-party/ and the SBOM is in sbom.cdx.json.

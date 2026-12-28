@@ -1,0 +1,10 @@
+run-logs/smoke.txt — real output collected via pnpm scripts
+COMMAND: <path>
+EXIT: 0
+DURATION_MS: 4719
+--- stdout ---
+legacy smoke: health=200 login=200 stations=6 zones=18 capacity=240
+legacy smoke: visit create/cancel remaining restored, audit entries=2 chain=ok types=visit.cancelled,walkin.created
+LEGACY_SMOKE_OK
+
+--- stderr ---

@@ -1,0 +1,17 @@
+{
+  "id": "m7",
+  "base": "a",
+  "defect": "离线回放覆盖取消/过期：核验不检查终态，取消后的预留被改写为已入场并生成访问",
+  "edits": [
+    {
+      "file": "server/store-a.mjs",
+      "find": "        if (hold.status === 'cancelled' || hold.status === 'expired') {",
+      "replace": "        if (false) {"
+    },
+    {
+      "file": "server/store-a.mjs",
+      "find": "\"UPDATE holds SET status = 'checked_in', checked_in_at = ?, updated_ms = ? WHERE id = ? AND status = 'active'\"",
+      "replace": "\"UPDATE holds SET status = 'checked_in', checked_in_at = ?, updated_ms = ? WHERE id = ?\""
+    }
+  ]
+}

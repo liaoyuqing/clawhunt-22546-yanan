@@ -1,0 +1,26 @@
+run-logs/build.txt — real output collected via pnpm scripts
+COMMAND: <path>
+EXIT: 0
+DURATION_MS: 5221
+--- stdout ---
+BUILD_OK target=starter web=<repo>\.work\starter-web
+
+--- stderr ---
+
+
+COMMAND: <path>
+EXIT: 0
+DURATION_MS: 5540
+--- stdout ---
+BUILD_OK target=gold-a web=<repo>\.work\gold-a-web
+
+--- stderr ---
+
+
+COMMAND: <path>
+EXIT: 0
+DURATION_MS: 3594
+--- stdout ---
+BUILD_OK target=gold-b web=<repo>\.work\gold-b-web
+
+--- stderr ---

@@ -1,0 +1,17 @@
+{
+  "id": "m4",
+  "base": "a",
+  "defect": "到期不释放且候补越序：到期清扫直接返回，递补按 seq 倒序取队尾",
+  "edits": [
+    {
+      "file": "server/store-a.mjs",
+      "find": "  async sweepDue(db, st, now) {\n    const iso = isoNow(now);",
+      "replace": "  async sweepDue(db, st, now) {\n    return 0;\n    const iso = isoNow(now);"
+    },
+    {
+      "file": "server/store-a.mjs",
+      "find": "WHERE zone_id = ? AND status = 'waiting' ORDER BY seq ASC LIMIT 1",
+      "replace": "WHERE zone_id = ? AND status = 'waiting' ORDER BY seq DESC LIMIT 1"
+    }
+  ]
+}

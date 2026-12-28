@@ -1,0 +1,117 @@
+{
+  "target": "gold-a",
+  "variant": "gold-a",
+  "startedAt": "2026-12-28T14:37:04.246Z",
+  "appDir": ".work/gold-a",
+  "api": null,
+  "ui": null,
+  "perf": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "cold-start-first-query",
+        "thresholdMs": 2500,
+        "measuredMs": 542,
+        "ok": true
+      },
+      {
+        "name": "mobile-first-interactive-median",
+        "thresholdMs": 2000,
+        "measuredMs": 300,
+        "samples": [
+          {
+            "ms": 365,
+            "dialogs": 0,
+            "enabled": true
+          },
+          {
+            "ms": 283,
+            "dialogs": 0,
+            "enabled": true
+          },
+          {
+            "ms": 300,
+            "dialogs": 0,
+            "enabled": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "name": "soak-p95",
+        "thresholdMs": 300,
+        "measuredMs": 175.02,
+        "ok": true
+      },
+      {
+        "name": "soak-5xx-zero",
+        "threshold": 0,
+        "measured": 0,
+        "ok": true
+      },
+      {
+        "name": "soak-accounting",
+        "ok": true,
+        "detail": {
+          "accountingOk": true,
+          "negativeZones": 0,
+          "overCapacityZones": 0
+        }
+      },
+      {
+        "name": "soak-network-errors-zero",
+        "ok": true,
+        "measured": 0
+      },
+      {
+        "name": "soak-ran-full-duration",
+        "durationSec": 180.5,
+        "ok": true
+      }
+    ],
+    "summary": {
+      "coldStartMs": 542,
+      "coldStartRequests": 1,
+      "mobileFirstInteractiveMs": 300,
+      "mobileSamples": [
+        {
+          "ms": 365,
+          "dialogs": 0,
+          "enabled": true
+        },
+        {
+          "ms": 283,
+          "dialogs": 0,
+          "enabled": true
+        },
+        {
+          "ms": 300,
+          "dialogs": 0,
+          "enabled": true
+        }
+      ],
+      "soakSeconds": 180,
+      "soakElapsedSeconds": 180.5,
+      "soakRequests": 48342,
+      "soakOperations": 48342,
+      "soakStatusCounts": {
+        "200": 41069,
+        "201": 7273
+      },
+      "soakWaitlisted": 0,
+      "soakP50Ms": 66.06,
+      "soakP95Ms": 175.02,
+      "soakP99Ms": 277.62,
+      "soakMaxMs": 612.4,
+      "soak5xx": 0,
+      "soakNetworkErrors": 0,
+      "soakAccountingOk": true,
+      "auditEntriesSample": 1000,
+      "finalActiveHolds": 0,
+      "finalWaitlist": 0
+    },
+    "soakCompleted": true
+  },
+  "ok": true,
+  "finishedAt": "2026-12-28T14:40:13.425Z"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "檐安云枢",
+  "short_name": "檐安云枢",
+  "description": "应急驿站多端预约与离线核验",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "zh-CN",
+  "background_color": "#f7f4ec",
+  "theme_color": "#1f5f4a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

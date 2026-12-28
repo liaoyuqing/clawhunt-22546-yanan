@@ -1,0 +1,12 @@
+{
+  "id": "m1",
+  "base": "b",
+  "defect": "先读后写超占：条件插入放宽为剩余≥0，满额仍可继续占用导致超容与负余量",
+  "edits": [
+    {
+      "file": "server/store-b.mjs",
+      "find": "SELECT ?,?,?,?,?,?,'active',?,?,?,?,? WHERE (SELECT remaining FROM zones WHERE id = ? AND status = 'open') >= ?\").bind(holdId, sha256hex(token), zone.id, zone.station_id, body.quantity, visitorName, iso, isoNow(expiresMs), now, expiresMs, now, zone.id, body.quantity).run();",
+      "replace": "SELECT ?,?,?,?,?,?,'active',?,?,?,?,? WHERE (SELECT remaining FROM zones WHERE id = ? AND status = 'open') >= ? * 0\").bind(holdId, sha256hex(token), zone.id, zone.station_id, body.quantity, visitorName, iso, isoNow(expiresMs), now, expiresMs, now, zone.id, body.quantity).run();"
+    }
+  ]
+}

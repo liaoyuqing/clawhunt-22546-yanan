@@ -1,0 +1,23 @@
+run-logs/typecheck.txt — real output collected via pnpm scripts
+COMMAND: <path><repo>\node_modules\typescript\bin\tsc -p .work/starter/web/tsconfig.json --noEmit
+EXIT: 0
+DURATION_MS: 3262
+--- stdout ---
+
+--- stderr ---
+
+
+COMMAND: <path><repo>\node_modules\typescript\bin\tsc -p .work/gold-a/web/tsconfig.json --noEmit
+EXIT: 0
+DURATION_MS: 3913
+--- stdout ---
+
+--- stderr ---
+
+
+COMMAND: <path><repo>\node_modules\typescript\bin\tsc -p .work/gold-b/web/tsconfig.json --noEmit
+EXIT: 0
+DURATION_MS: 4027
+--- stdout ---
+
+--- stderr ---

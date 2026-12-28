@@ -1,0 +1,57 @@
+run-logs/pack.txt — real output collected via pnpm scripts
+COMMAND: <path>
+EXIT: 0
+DURATION_MS: 1996
+--- stdout ---
+audit:pack command: node scripts/audit-pack.mjs
+audit:pack started 2026-12-28T14:41:31.791Z
+PRESENT case/TASK.md bytes=6272
+PRESENT case/API.md bytes=16020
+PRESENT case/UI-CONTRACT.md bytes=6883
+PRESENT case/SEED.md bytes=2464
+PRESENT case/RUBRIC.md bytes=47373
+PRESENT starter/app/server/start.mjs bytes=5353
+PRESENT starter/app/server/worker.mjs bytes=12714
+PRESENT starter/app/seed/default.json bytes=6315
+PRESENT starter/app/web/src/App.tsx bytes=7764
+PRESENT starter/README.md bytes=2074
+PRESENT gold/README.md bytes=3385
+PRESENT gold/shared/overlay/app/server/http.mjs bytes=9952
+PRESENT gold/shared/overlay/app/server/runtime.mjs bytes=6720
+PRESENT gold/a/overlay/app/server/store-a.mjs bytes=36721
+PRESENT gold/a/overlay/app/server/worker-a.mjs bytes=791
+PRESENT gold/b/overlay/app/server/store-b.mjs bytes=30131
+PRESENT gold/b/overlay/app/server/worker-b.mjs bytes=751
+PRESENT verifier/README.md bytes=3107
+PRESENT verifier/REVIEW.md bytes=5444
+PRESENT verifier/api-suite.mjs bytes=136202
+PRESENT verifier/ui-suite.mjs bytes=24831
+PRESENT verifier/perf-suite.mjs bytes=10417
+PRESENT verifier/rubric.json bytes=51484
+PRESENT verifier/harness.mjs bytes=5733
+PRESENT licenses/register.csv bytes=2904
+PRESENT licenses/THIRD-PARTY-NOTICES.md bytes=7234
+PRESENT licenses/sbom.cdx.json bytes=18320
+PRESENT licenses/ORIGINALITY.md bytes=2342
+PRESENT licenses/LICENSE-CODE-MIT.txt bytes=1095
+PRESENT licenses/LICENSE-TASK-CC-BY-4.0.txt bytes=1605
+RUBRIC items=99 threshold=0.9
+STARTER answer-leak check: clean
+MATERIALIZE_OK starter
+MATERIALIZE_OK gold-a
+MATERIALIZE_OK gold-b
+MATERIALIZE_OK m1
+MATERIALIZE_OK m2
+MATERIALIZE_OK m3
+MATERIALIZE_OK m4
+MATERIALIZE_OK m5
+MATERIALIZE_OK m6
+MATERIALIZE_OK m7
+MATERIALIZE_OK m8
+MATERIALIZE_OK equiv-1
+MATERIALIZE_OK equiv-2
+checked_files=30 bytes=472401
+PROBLEMS none
+FOUR_PARTS_OK
+
+--- stderr ---

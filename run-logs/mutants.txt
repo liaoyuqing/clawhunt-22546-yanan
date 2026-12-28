@@ -1,0 +1,32 @@
+run-logs/mutants.txt — real output collected via pnpm scripts
+mutants command: pnpm mutants (node scripts/mutants.mjs) concurrency=4
+started 2026-12-28T14:08:55.775Z finished 2026-12-28T14:13:05.592Z
+m1 [b] KILLED exit=1 total=61 passed=41 failed=20 expectedKeywordHit=true
+  defect: 先读后写超占（条件插入放宽为剩余≥0）
+  failing: hold-waitlist-join-position-seq, waitlist-query-token-scope, concurrent-100-holds-exact-capacity, concurrent-last-three-exact, concurrent-waitlist-order-and-positions, concurrent-audit-counts-exact, concurrent-mixed-holds-and-walkins, expiry-released-by-read-without-sweep, promotion-on-expiry-shape-notification, promotion-head-blocked-not-skipped, promotion-continuous-until-head-blocked, promotion-after-cancel-promoted-hold, promotion-after-walkin-cancel, expiry-promoted-hold-expires-promotes-next, checkin-promoted-hold-fulfills-waitlist, notifications-and-conflicts-scope, chaos-duplicate-reorder-promotion-notifications-once, chaos-accounting-matches-board-and-stations, audit-payload-fields-all-events, fair-random-ops-bounds-and-waitlist
+m2 [a] KILLED exit=1 total=61 passed=41 failed=20 expectedKeywordHit=true
+  defect: 只藏入口而 API 仍超占（前端禁用提交，服务端忽略余量）
+  failing: hold-waitlist-join-position-seq, waitlist-query-token-scope, concurrent-100-holds-exact-capacity, concurrent-last-three-exact, concurrent-waitlist-order-and-positions, concurrent-audit-counts-exact, concurrent-mixed-holds-and-walkins, expiry-released-by-read-without-sweep, promotion-on-expiry-shape-notification, promotion-head-blocked-not-skipped, promotion-continuous-until-head-blocked, promotion-after-cancel-promoted-hold, promotion-after-walkin-cancel, expiry-promoted-hold-expires-promotes-next, checkin-promoted-hold-fulfills-waitlist, notifications-and-conflicts-scope, chaos-duplicate-reorder-promotion-notifications-once, chaos-accounting-matches-board-and-stations, audit-payload-fields-all-events, fair-random-ops-bounds-and-waitlist
+m3 [a] KILLED exit=1 total=61 passed=59 failed=2 expectedKeywordHit=true
+  defect: 同键异载复用（幂等不再校验 action/载荷）
+  failing: idem-conflict-different-body, idem-conflict-cross-action
+m4 [a] KILLED exit=1 total=61 passed=49 failed=12 expectedKeywordHit=true
+  defect: 到期不释放且候补越序（清扫为空，递补倒序）
+  failing: hold-cancel-errors, expiry-auto-release-status-audit, expiry-released-by-read-without-sweep, promotion-on-expiry-shape-notification, promotion-head-blocked-not-skipped, promotion-continuous-until-head-blocked, promotion-after-cancel-promoted-hold, expiry-promoted-hold-expires-promotes-next, checkin-expired-conflict-and-retry, chaos-duplicate-reorder-promotion-notifications-once, chaos-accounting-matches-board-and-stations, audit-payload-fields-all-events
+m5 [b] KILLED exit=1 total=61 passed=52 failed=9 expectedKeywordHit=true
+  defect: 仅前端倒计时（服务端到期清扫为空操作）
+  failing: hold-cancel-errors, expiry-auto-release-status-audit, expiry-released-by-read-without-sweep, promotion-on-expiry-shape-notification, expiry-promoted-hold-expires-promotes-next, checkin-expired-conflict-and-retry, chaos-duplicate-reorder-promotion-notifications-once, chaos-accounting-matches-board-and-stations, audit-payload-fields-all-events
+m6 [a] KILLED exit=1 total=61 passed=49 failed=12 expectedKeywordHit=true
+  defect: 重投致重复核验（核验幂等失效并重复生成访问）
+  failing: idem-hold-replay-same-payload, idem-conflict-different-body, idem-conflict-cross-action, idem-concurrent-same-key, idem-persist-across-restart, idem-failed-response-replay, idem-cancel-visit-replay, hold-cancel-releases-restores, checkin-idem-retry-same-key, checkin-already-checked-in-conflict, checkin-cancelled-conflict-and-retry, checkin-expired-conflict-and-retry
+m7 [a] KILLED exit=1 total=61 passed=57 failed=4 expectedKeywordHit=true
+  defect: 离线回放覆盖取消/过期（核验不检查终态）
+  failing: checkin-cancelled-conflict-and-retry, checkin-expired-conflict-and-retry, notifications-and-conflicts-scope, audit-payload-fields-all-events
+m8 [b] KILLED exit=1 total=61 passed=14 failed=47 expectedKeywordHit=true
+  defect: 硬编码容量并漏写审计（容量固定 9，walkin 撤销不审计）
+  failing: stations-shape-and-order, stations-filter-district-status-accessible, walkin-create-deducts-audit, walkin-cancel-restores-audit, walkin-validation-errors, auth-unauth-protected-401, scope-duty-cross-station-403, visit-cancel-errors, idem-missing-key-required, idem-hold-replay-same-payload, idem-conflict-different-body, idem-conflict-cross-action, idem-concurrent-same-key, idem-persist-across-restart, idem-cancel-visit-replay, hold-create-basic-shape, hold-validation-errors, hold-closed-zone-and-quantity-too-large, hold-waitlist-join-position-seq, waitlist-query-token-scope, hold-cancel-releases-restores, hold-cancel-errors, concurrent-100-holds-exact-capacity, concurrent-last-three-exact, concurrent-waitlist-order-and-positions, concurrent-audit-counts-exact, concurrent-mixed-holds-and-walkins, expiry-auto-release-status-audit, expiry-released-by-read-without-sweep, promotion-on-expiry-shape-notification, promotion-head-blocked-not-skipped, promotion-continuous-until-head-blocked, promotion-after-cancel-promoted-hold, promotion-after-walkin-cancel, expiry-promoted-hold-expires-promotes-next, checkin-active-hold-creates-visit, checkin-idem-retry-same-key, checkin-already-checked-in-conflict, checkin-cancelled-conflict-and-retry, checkin-expired-conflict-and-retry, checkin-promoted-hold-fulfills-waitlist, notifications-and-conflicts-scope, chaos-duplicate-reorder-promotion-notifications-once, chaos-accounting-matches-board-and-stations, audit-hash-chain-recompute, audit-payload-fields-all-events, fair-seed-random-stations-honored
+equiv-1 [a] PASS exit=0 total=61 passed=61 failed=0
+  等价正确实现 A：驿站 DO 配额账本 + D1 投影
+equiv-2 [b] PASS exit=0 total=61 passed=61 failed=0
+  等价正确实现 B：D1 条件写 + 触发器 + 唯一约束 + 队列补偿
+MUTANTS_KILLED 8/8; EQUIVALENTS_PASS 2/2

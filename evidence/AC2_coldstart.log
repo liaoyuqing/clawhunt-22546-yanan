@@ -1,0 +1,11 @@
+cold:up command: pnpm cold:up (node scripts/cold.mjs)
+started 2026-12-28T14:41:20.950Z
+BUILD_OK gold-a web=gold-a-web
+COLD_START_1 startupMs=374 digest=1e252cd8896d stations=6 zones=18 capacity=240 audit=1
+COLD_START_2 startupMs=461 digest=1e252cd8896d stations=6 zones=18 capacity=240 audit=1
+SAME_SEED_DIGEST_MATCH 1e252cd8896d
+RESTART_SAME_DIR digest=1e252cd8896d audit=1 remainingSy01a=20
+RESTART_DIFFERENT_SEED digest=1e252cd8896d stations=6 capacity=240 holdTtlSeconds=600
+RESTART_SEED_IDEMPOTENT ok
+STARTER_COLD_START startupMs=826 version=0.9.0-legacy stations=6 login=200
+COLDSTART_OK

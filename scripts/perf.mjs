@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { NODE, REPO_ROOT, buildWeb, log } from './lib.mjs';
+const args = process.argv.slice(2);
+const seconds = args.includes('--seconds') ? Number(args[args.indexOf('--seconds') + 1]) : 180;
+const evidenceDir = path.join(REPO_ROOT, 'evidence');
+mkdirSync(evidenceDir, { recursive: true });
+const lines = [];
+const out = (l) => { lines.push(l); log(l); };
+out('perf command: pnpm perf (node scripts/perf.mjs --seconds ' + seconds + ')');
+out('started ' + new Date().toISOString());
+const built = buildWeb('gold-a', true);
+out('BUILD_OK gold-a');
+const jsonPath = path.join(evidenceDir, 'perf.json');
+const res = spawnSync(NODE, [path.join(REPO_ROOT, 'verifier', 'run.mjs'), '--target', 'gold-a', '--web', built.webDist, '--no-api', '--perf', '--perf-seconds', String(seconds), '--json', jsonPath], { cwd: REPO_ROOT, encoding: 'utf8', env: process.env, timeout: (seconds + 180) * 1000 });
+out('verifier exit=' + (res.status === null ? 'null' : res.status));
+out((res.stdout || '').trim());
+if (res.stderr) out('STDERR ' + (res.stderr || '').trim().slice(0, 2000));
+out('finished ' + new Date().toISOString());
+writeFileSync(path.join(evidenceDir, 'AC3_perf.log'), lines.join('\n') + '\n');
+process.exit(res.status === null ? 1 : res.status);

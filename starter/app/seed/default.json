@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "config": {
+    "holdTtlSeconds": 600,
+    "title": "檐安云枢"
+  },
+  "staff": [
+    {
+      "username": "dispatch-wu",
+      "password": "yanan-dispatch-01",
+      "displayName": "调度员·吴岚",
+      "role": "dispatcher",
+      "stationIds": [],
+      "passwordHash": "scrypt$39fd5c42fc15656bf60c2ab962d40462$a431687efae790048ed46dc83b283ea705593c9e953229da9068f4bd428edd8a"
+    },
+    {
+      "username": "duty-qing",
+      "password": "yanan-duty-01",
+      "displayName": "值班员·青禾",
+      "role": "duty",
+      "stationIds": [
+        "sy-01",
+        "sy-02"
+      ],
+      "passwordHash": "scrypt$47b2996c1cdd5419d3309323d99647c6$1ae655617ad8b388c9ee8dae84a932692da7d9a09e9962e476f707cc0bd760f9"
+    },
+    {
+      "username": "duty-ting",
+      "password": "yanan-duty-02",
+      "displayName": "值班员·汀兰",
+      "role": "duty",
+      "stationIds": [
+        "sy-03",
+        "sy-04"
+      ],
+      "passwordHash": "scrypt$ea861b60136cea79bf3d04b2a5c57cf0$8e90356fb9bd846c5ec3ba84fe196ed0f14c3871a427be8d22eaf8fa07de5b7f"
+    },
+    {
+      "username": "duty-lu",
+      "password": "yanan-duty-03",
+      "displayName": "值班员·露白",
+      "role": "duty",
+      "stationIds": [
+        "sy-05",
+        "sy-06"
+      ],
+      "passwordHash": "scrypt$b58e9e8d700f7a2b4bc5a671665bd30e$59ff358d90d21c788b06195daf2db674ba052340b96a1fd30c8e77c41c89103c"
+    }
+  ],
+  "stations": [
+    {
+      "id": "sy-01",
+      "code": "SY-01",
+      "name": "青檐驿站",
+      "district": "东岚片区",
+      "zones": [
+        {
+          "id": "sy-01-a",
+          "code": "A",
+          "name": "综合安置区",
+          "kind": "general",
+          "accessible": false,
+          "capacity": 22,
+          "status": "open"
+        },
+        {
+          "id": "sy-01-b",
+          "code": "B",
+          "name": "无障碍安置区",
+          "kind": "accessible",
+          "accessible": true,
+          "capacity": 10,
+          "status": "open"
+        },
+        {
+          "id": "sy-01-c",
+          "code": "C",
+          "name": "亲子安置区",
+          "kind": "family",
+          "accessible": false,
+          "capacity": 8,
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "sy-02",
+      "code": "SY-02",
+      "name": "松槛驿站",
+      "district": "东岚片区",
+      "zones": [
+        {
+          "id": "sy-02-a",
+          "code": "A",
+          "name": "综合安置区",
+          "kind": "general",
+          "accessible": false,
+          "capacity": 20,
+          "status": "open"
+        },
+        {
+          "id": "sy-02-b",
+          "code": "B",
+          "name": "无障碍安置区",
+          "kind": "accessible",
+          "accessible": true,
+          "capacity": 10,
+          "status": "open"
+        },
+        {
+          "id": "sy-02-c",
+          "code": "C",
+          "name": "亲子安置区",
+          "kind": "family",
+          "accessible": false,
+          "capacity": 8,
+          "status": "closed"
+        }
+      ]
+    },
+    {
+      "id": "sy-03",
+      "code": "SY-03",
+      "name": "石阶驿站",
+      "district": "西屿片区",
+      "zones": [
+        {
+          "id": "sy-03-a",
+          "code": "A",
+          "name": "综合安置区",
+          "kind": "general",
+          "accessible": false,
+          "capacity": 24,
+          "status": "open"
+        },
+        {
+          "id": "sy-03-b",
+          "code": "B",
+          "name": "无障碍安置区",
+          "kind": "accessible",
+          "accessible": true,
+          "capacity": 10,
+          "status": "open"
+        },
+        {
+          "id": "sy-03-c",
+          "code": "C",
+          "name": "亲子安置区",
+          "kind": "family",
+          "accessible": false,
+          "capacity": 8,
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "sy-04",
+      "code": "SY-04",
+      "name": "灯桥驿站",
+      "district": "西屿片区",
+      "zones": [
+        {
+          "id": "sy-04-a",
+          "code": "A",
+          "name": "综合安置区",
+          "kind": "general",
+          "accessible": false,
+          "capacity": 18,
+          "status": "open"
+        },
+        {
+          "id": "sy-04-b",
+          "code": "B",
+          "name": "无障碍安置区",
+          "kind": "accessible",
+          "accessible": true,
+          "capacity": 10,
+          "status": "open"
+        },
+        {
+          "id": "sy-04-c",
+          "code": "C",
+          "name": "亲子安置区",
+          "kind": "family",
+          "accessible": false,
+          "capacity": 8,
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "sy-05",
+      "code": "SY-05",
+      "name": "苔巷驿站",
+      "district": "南坪片区",
+      "zones": [
+        {
+          "id": "sy-05-a",
+          "code": "A",
+          "name": "综合安置区",
+          "kind": "general",
+          "accessible": false,
+          "capacity": 24,
+          "status": "open"
+        },
+        {
+          "id": "sy-05-b",
+          "code": "B",
+          "name": "无障碍安置区",
+          "kind": "accessible",
+          "accessible": true,
+          "capacity": 10,
+          "status": "closed"
+        },
+        {
+          "id": "sy-05-c",
+          "code": "C",
+          "name": "亲子安置区",
+          "kind": "family",
+          "accessible": false,
+          "capacity": 10,
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "sy-06",
+      "code": "SY-06",
+      "name": "竹影驿站",
+      "district": "南坪片区",
+      "zones": [
+        {
+          "id": "sy-06-a",
+          "code": "A",
+          "name": "综合安置区",
+          "kind": "general",
+          "accessible": false,
+          "capacity": 22,
+          "status": "open"
+        },
+        {
+          "id": "sy-06-b",
+          "code": "B",
+          "name": "无障碍安置区",
+          "kind": "accessible",
+          "accessible": true,
+          "capacity": 10,
+          "status": "open"
+        },
+        {
+          "id": "sy-06-c",
+          "code": "C",
+          "name": "亲子安置区",
+          "kind": "family",
+          "accessible": false,
+          "capacity": 8,
+          "status": "open"
+        }
+      ]
+    }
+  ]
+}

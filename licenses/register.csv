@@ -1,0 +1,17 @@
+asset_id,asset_name,path_or_scope,kind,author,created_date,origin,license,ai_training,derivative_allowed,redistribution,notes
+A01,任务说明与三轮反馈,case/TASK.md,text,Silverpine delivery,2026-12-28,original,CC-BY-4.0,yes,yes,yes,原创合成场景
+A02,接口契约与界面契约,case/API.md; case/UI-CONTRACT.md; case/SEED.md,text,Silverpine delivery,2026-12-28,original,CC-BY-4.0,yes,yes,yes,权威契约
+A03,验收 rubric,case/RUBRIC.md; verifier/rubric.json,text,Independent rubric subagent,2026-12-28,original,CC-BY-4.0,yes,yes,yes,99 条是/否项；只读 case/
+A04,默认种子数据,starter/app/seed/default.json,data,Silverpine delivery,2026-12-28,original-synthetic,CC-BY-4.0,yes,yes,yes,6 驿站/18 分区/240 名额/合成账号
+A05,旧版 starter 工程,starter/app,code,Silverpine delivery,2026-12-28,original,MIT,yes,yes,yes,含故意保留的缺陷
+A06,参考解共享层与两套实现,gold/shared; gold/a; gold/b,code,Silverpine delivery,2026-12-28,original,MIT,yes,yes,yes,DO 账本版与 D1 条件写版
+A07,八类坏解定义,gold/mutants/m1..m8,code,Silverpine delivery,2026-12-28,original,MIT,yes,yes,yes,用于 verifier 判别力验证
+A08,独立 HTTP 黑盒验收,verifier/api-suite.mjs; verifier/API-TESTS.md,code,Independent verifier subagent,2026-12-28,original,MIT,yes,yes,yes,61 条；未阅读实现
+A09,UI 与性能验收及 harness,verifier/ui-suite.mjs; verifier/perf-suite.mjs; verifier/harness.mjs; verifier/run.mjs,code,Silverpine delivery,2026-12-28,original,MIT,yes,yes,yes,Playwright + 60 并发压测
+A10,三端前端与 PWA 资产,gold/shared/overlay/app/web,code+svg,Silverpine delivery,2026-12-28,original,MIT,yes,yes,yes,自绘 SVG 图标；无外链素材
+A11,虚构品牌与文案,檐安云枢; 青檐/松槛/石阶/灯桥/苔巷/竹影驿站; 分区与提示文案,text,Silverpine delivery,2026-12-28,original,CC-BY-4.0,yes,yes,yes,不对应任何真实场所或商标
+A12,验收截图,evidence/screenshots/*.png,image,Silverpine delivery (real capture),2026-12-28,original-capture,CC-BY-4.0,yes,yes,yes,由 Playwright 真实截取
+A13,测试日志与实测结果,evidence/*.txt; evidence/*.json; run-logs,data,Silverpine delivery (real runs),2026-12-28,original-generated,CC-BY-4.0,yes,yes,yes,真实命令输出
+A14,构建与测试脚本,scripts/*.mjs; package.json; pnpm-lock.yaml,code,Silverpine delivery,2026-12-28,original,MIT,yes,yes,yes,脚本与锁文件
+A15,第三方依赖声明与 SBOM,licenses/THIRD-PARTY-NOTICES.md; licenses/sbom.cdx.json; licenses/third-party,text+data,Silverpine delivery (generated),2026-12-28,generated-from-npm,MIT,yes,yes,yes,第三方许可原文副本；各包原许可
+A16,原创与授权声明,licenses/ORIGINALITY.md; licenses/LICENSE-CODE-MIT.txt; licenses/LICENSE-TASK-CC-BY-4.0.txt,text,Silverpine delivery,2026-12-28,original,MIT+CC-BY-4.0,yes,yes,yes,明确授权 AI 训练/评测/改写/再分发

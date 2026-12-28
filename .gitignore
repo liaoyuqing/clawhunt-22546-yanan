@@ -1,0 +1,11 @@
+node_modules/
+.pnpm-store/
+.work/
+.yanan-data/
+**/.yanan-data/
+**/dist/
+*.db
+*.db-wal
+*.db-shm
+*.log.tmp
+clean/

@@ -1,0 +1,12 @@
+{
+  "id": "m5",
+  "base": "b",
+  "defect": "仅前端倒计时：服务端到期清扫为空操作，读/写路径不再释放到期预留",
+  "edits": [
+    {
+      "file": "server/store-b.mjs",
+      "find": "  async function sweepDue(now) {\n    const iso = isoNow(now);",
+      "replace": "  async function sweepDue(now) {\n    return;\n    const iso = isoNow(now);"
+    }
+  ]
+}

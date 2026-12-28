@@ -1,0 +1,22 @@
+{
+  "id": "m6",
+  "base": "a",
+  "defect": "重投致重复核验：核验的幂等失效，且对已核验预留再次生成访问与审计",
+  "edits": [
+    {
+      "file": "server/store-a.mjs",
+      "find": "    const existing = await db.prepare(\"SELECT * FROM idempotency WHERE key = ?\").bind(key).first();\n    if (existing) {\n      if (existing.action !== action || existing.request_hash !== hash) return errorResult(409, 'IDEMPOTENCY_CONFLICT', '同一幂等键被用于不同请求');\n      if (existing.status === 'done') return idemResult(existing);\n      return errorResult(409, 'IDEMPOTENCY_IN_PROGRESS', '同一幂等键的请求正在处理');\n    }",
+      "replace": "    const existing = null;\n    if (existing) {\n      return idemResult(existing);\n    }"
+    },
+    {
+      "file": "server/store-a.mjs",
+      "find": "\"INSERT INTO idempotency (key, action, request_hash, status, http_status, response_body, created_ms, updated_ms) VALUES (?,?,?,?,?,?,?,?)\"",
+      "replace": "\"INSERT OR REPLACE INTO idempotency (key, action, request_hash, status, http_status, response_body, created_ms, updated_ms) VALUES (?,?,?,?,?,?,?,?)\""
+    },
+    {
+      "file": "server/store-a.mjs",
+      "find": "        if (hold.status === 'checked_in') return errorResult(409, 'HOLD_ALREADY_CHECKED_IN', '该预约已核验入场');",
+      "replace": "        if (hold.status === 'checked_in') {\n          const dupVisitId = randomId('v_', 12);\n          await db.prepare(\"INSERT INTO visits (id, kind, zone_id, station_id, quantity, visitor_name, status, created_at, hold_id, created_ms) VALUES (?,?,?,?,?,?,?,?,?,?)\").bind(dupVisitId, 'reservation', hold.zone_id, hold.station_id, hold.quantity, hold.visitor_name, 'active', iso, hold.id, now).run();\n          await appendAudit(db, { at: iso, type: 'checkin.created', actor: { kind: 'staff', name: user.username }, stationId: hold.station_id, zoneId: hold.zone_id, payload: { visitId: dupVisitId, holdId: hold.id, zoneId: hold.zone_id, quantity: hold.quantity, visitorName: hold.visitor_name } });\n          return { status: 201, body: { visitId: dupVisitId, holdId: hold.id, zoneId: hold.zone_id, stationId: hold.station_id, quantity: hold.quantity, visitorName: hold.visitor_name, status: 'checked_in', checkedInAt: iso, remaining: st.balances[hold.zone_id] || 0 } };\n        }"
+    }
+  ]
+}

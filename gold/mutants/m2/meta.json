@@ -1,0 +1,17 @@
+{
+  "id": "m2",
+  "base": "a",
+  "defect": "只藏入口而 API 仍超占：界面在无余量时禁用提交，但服务端忽略余量检查继续生成预留",
+  "edits": [
+    {
+      "file": "server/store-a.mjs",
+      "find": "if (balance >= body.quantity) {",
+      "replace": "if (true) {"
+    },
+    {
+      "file": "web/src/VisitorApp.tsx",
+      "find": "<button type=\"submit\" className=\"btn primary\" disabled={busy}>{busy ? '正在提交…' : '提交预留或候补'}</button>",
+      "replace": "<button type=\"submit\" className=\"btn primary\" disabled={busy || !openZones.some(({ zone }) => zone.remaining > 0)}>{busy ? '正在提交…' : '提交预留或候补'}</button>"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "m3",
+  "base": "a",
+  "defect": "同键异载复用：幂等记录存在时不再校验 action/载荷哈希，一律返回旧结果",
+  "edits": [
+    {
+      "file": "server/store-a.mjs",
+      "find": "    if (existing) {\n      if (existing.action !== action || existing.request_hash !== hash) return errorResult(409, 'IDEMPOTENCY_CONFLICT', '同一幂等键被用于不同请求');\n      if (existing.status === 'done') return idemResult(existing);\n      return errorResult(409, 'IDEMPOTENCY_IN_PROGRESS', '同一幂等键的请求正在处理');\n    }",
+      "replace": "    if (existing) {\n      if (existing.status === 'done') return idemResult(existing);\n      return errorResult(409, 'IDEMPOTENCY_IN_PROGRESS', '同一幂等键的请求正在处理');\n    }"
+    }
+  ]
+}

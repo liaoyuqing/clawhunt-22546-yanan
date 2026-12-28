@@ -1,0 +1,17 @@
+{
+  "id": "m8",
+  "base": "b",
+  "defect": "硬编码种子并漏写审计：忽略种子容量统一按 9 计价，撤销现场登记不写 visit.cancelled 审计",
+  "edits": [
+    {
+      "file": "server/db.mjs",
+      "find": "z.accessible ? 1 : 0, Number(z.capacity), Number(z.capacity), z.status || 'open', zoneSort)",
+      "replace": "z.accessible ? 1 : 0, 9, 9, z.status || 'open', zoneSort)"
+    },
+    {
+      "file": "server/store-b.mjs",
+      "find": "        await appendAudit(db, { at: iso, type: 'visit.cancelled', actor: { kind: 'staff', name: user.username }, stationId: visit.station_id, zoneId: visit.zone_id, payload: payload });\n",
+      "replace": ""
+    }
+  ]
+}

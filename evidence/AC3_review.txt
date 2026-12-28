@@ -1,0 +1,11 @@
+review:gate command: pnpm review:gate (node scripts/review-gate.mjs)
+started 2026-12-28T14:08:55.550Z
+rubric items=99 threshold=0.9
+verifier/REVIEW.md present=true second-pass marker=true
+BUILD_OK gold-a
+verifier exit=0
+API_TESTS total=61 passed=61 failed=0
+UI_TESTS total=9 passed=9 failed=0
+API total=61 passed=61 failed=0
+UI total=9 passed=9 failed=0
+REVIEWED_OK
