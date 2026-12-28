@@ -1,4 +1,4 @@
-run-logs/clean-clone.txt — clean clone verification summary (all steps EXIT 0)
+run-logs/clean-clone.txt — clean clone verification summary (git clone of this repo, autocrlf disabled, .gitattributes LF)
 01-install EXIT=0 (10222ms)
 02-setup EXIT=0 (2012ms)
 03-build-starter EXIT=0 (4571ms)
@@ -11,3 +11,7 @@ run-logs/clean-clone.txt — clean clone verification summary (all steps EXIT 0)
 10-rights EXIT=0 (1514ms)
 11-audit-pack EXIT=0 (1980ms)
 12-mutants EXIT=0 (244529ms)
+
+Re-verified on final commit cbc9992b726d in the same clean clone:
+
+All steps EXIT 0.
